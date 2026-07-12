@@ -17,9 +17,12 @@ Answers persist client-side via `sessionStorage` and are echoed on the
 thank-you page.
 
 ## Files
-- `index.html`, `schedule.html`, `thank-you.html` — the three steps
-- `styles.css` — shared Apple-minimal styling (black/white/grays)
-- `script.js` — single-select chips, step advance, summary echo
+The serveable site lives under **`public/`** (the Inflowave BYO-repo publish
+pipeline serves `public/index.html` — a static site with no build step must put
+its entry point there):
+- `public/index.html`, `public/schedule.html`, `public/thank-you.html` — the three steps
+- `public/styles.css` — shared Apple-minimal styling (black/white/grays)
+- `public/script.js` — single-select chips, step advance, summary echo
 
 ## Machine-readable step hints
 Each page carries `data-iw-funnel`, `data-iw-step`, and `data-iw-step-order`
@@ -27,7 +30,7 @@ on `<body>`, and forms carry `data-iw-action="submit"` + `data-iw-next` so an
 importer can reconstruct the ordered funnel (survey → schedule → thank_you).
 
 ## Run locally
-Just open `index.html` in a browser, or:
+Just open `public/index.html` in a browser, or:
 ```bash
-python3 -m http.server 8000
+cd public && python3 -m http.server 8000
 ```
